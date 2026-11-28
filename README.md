@@ -4,17 +4,17 @@ The Huawei Cloud MRS example code include HBase, HDFS, Hive, Kafka, Mapreduce, H
 
 ### Version Mapping:
 
-MRS_3.6.0.1 Components mapping:
+MRS_3.7.0 Components mapping:
 
-| Component\MRS version | MRS 3.6.0.1     |
+| Component\MRS version | MRS 3.7.0     |
 |-----------------------|---------------|
 | Flink                 | 1.20.0        |
 | Hive                  | 3.1.0         |
 | Tez                   | 0.15.0        |
-| Spark                 | 3.5.6         |
+| Spark                 | 4.0.0         |
 | Hudi                  | 0.15.0        |
 | Hadoop                | 3.3.1         |
-| HBase                 | 2.6.1        |
+| HBase                 | 2.6.1         |
 | ZooKeeper             | 3.8.1         |
 | Hue                   | 4.7.0         |
 | Oozie                 | 5.1.0         |
@@ -24,10 +24,9 @@ MRS_3.6.0.1 Components mapping:
 | Phoenix               | 5.2.1         |
 | Elasticsearch         | 7.10.2        |
 | ClickHouse            | 24.8.4.13-lts |
-| IoTDB                 | 1.3.4         |
 | Redis                 | 6.2.7         |
 | HetuEngine            | 2.2.0         |
-| Doris                 | 2.1.7         |
+| Doris                 | 3.1.4         |
 | LakeSearch            | 1.2.0         |
 
 ### Quick Links:
