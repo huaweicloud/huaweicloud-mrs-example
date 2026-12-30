@@ -113,8 +113,15 @@ public class HighLevelRestClientAllRequests {
             RobustSearch.robustSearch(highLevelClient, hwRestClient, indexName);
             IndexSorting.doIndexSorting(highLevelClient);
             String scrollId = SearchScroll.searchScroll(highLevelClient, indexName);
-            SearchScroll.clearScroll(highLevelClient, scrollId);
+            if (scrollId != null) {
+                SearchScroll.clearScroll(highLevelClient, scrollId);
+            }
             DeleteIndex.deleteIndex(highLevelClient, indexName);
+        } catch (Exception e) {
+            // Runtime exceptions (e.g. ElasticsearchStatusException) would otherwise escape main and
+            // skip the result log below, making the run look silent instead of failed.
+            LOG.error("Elasticsearch rest client example execution failed.", e);
+            executeSuccess = false;
         } finally {
             try {
                 if (highLevelClient != null) {

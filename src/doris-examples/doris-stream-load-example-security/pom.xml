@@ -11,12 +11,13 @@
         <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <mysql.version>8.1.0</mysql.version>
-        <httpclient.version>4.5.13</httpclient.version>
-        <log4j2.version>2.25.3</log4j2.version>
+        <mysql.version>8.3.0</mysql.version>
+        <httpclient.version>4.5.14</httpclient.version>
+        <log4j2.version>2.25.5</log4j2.version>
         <us-common.version>1.0.90.9</us-common.version>
-        <jackson.version>2.16.0</jackson.version>
-        <bcprov.version>1.78.1</bcprov.version>
+        <jackson.version>2.21</jackson.version>
+        <jackson-databind.version>2.21.7</jackson-databind.version>
+        <bcprov.version>1.86</bcprov.version>
     </properties>
     <dependencies>
         <dependency>
@@ -33,7 +34,7 @@
         <dependency>
             <groupId>com.google.protobuf</groupId>
             <artifactId>protobuf-java</artifactId>
-            <version>3.25.9</version>
+            <version>4.29.3</version>
         </dependency>
         <dependency>
             <groupId>org.apache.httpcomponents</groupId>
@@ -58,7 +59,7 @@
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
-            <version>${jackson.version}</version>
+            <version>${jackson-databind.version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>

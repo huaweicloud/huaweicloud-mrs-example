@@ -82,6 +82,12 @@
             <groupId>org.elasticsearch</groupId>
             <artifactId>elasticsearch-spark-30_2.13</artifactId>
             <version>${elasticsearch-spark-30_2.13.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.apache.spark</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <dependency>

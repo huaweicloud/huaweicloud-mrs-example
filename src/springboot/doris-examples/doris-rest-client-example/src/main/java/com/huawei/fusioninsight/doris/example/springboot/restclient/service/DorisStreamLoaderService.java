@@ -44,6 +44,7 @@ public class DorisStreamLoaderService {
     //java 调用 Curl的方法
     public static String execCurl(String[] cmds) {
         ProcessBuilder process = new ProcessBuilder(cmds);
+        process.redirectErrorStream(true);
         Process p;
         try {
             p = process.start();
@@ -55,10 +56,12 @@ public class DorisStreamLoaderService {
                 builder.append(line);
                 builder.append(System.getProperty("line.separator"));
             }
+            int exitCode = p.waitFor();
+            System.out.println("curl exit code: " + exitCode);
             return builder.toString();
 
         } catch (Exception e) {
-            System.out.print("error");
+            e.printStackTrace();
         }
         return null;
     }
@@ -139,15 +142,17 @@ public class DorisStreamLoaderService {
         PORT = Long.parseLong(properties.getProperty("PORT"));
         USER = properties.getProperty("USER");
         PASSWD = properties.getProperty("PASSWD");
-        String loadUrl = String.format("https://%s:%s/api/%s/%s/_stream_load",
-                HOST, PORT, DATABASE, TABLE);
-        String[] cmdList = {"curl", "-k", "--location-trusted", "-u" + USER + ":" + PASSWD, "-H", "expect:100-continue", "-H", "column_separator:,", "-T",
+        String httpsPortStr = properties.getProperty("HTTPS_PORT");
+        long httpsPort = httpsPortStr != null ? Long.parseLong(httpsPortStr) : 29991;
+        String scheme = (PORT == httpsPort) ? "https" : "http";
+        String loadUrl = String.format("%s://%s:%s/api/%s/%s/_stream_load",
+                scheme, HOST, PORT, DATABASE, TABLE);
+        String[] cmdList = {"curl", "-k", "-g", "--location-trusted", "-u", USER + ":" + PASSWD, "-H", "expect:100-continue", "-H", "column_separator:,", "-T",
                 csvPath,
                 loadUrl};
 
         //命令的空格在jva数组里单个的,必须分开写，不能有空格,
         String responseMsg = execCurl(cmdList);
-        System.out.println("curl" + responseMsg);
 
         return responseMsg;
     }

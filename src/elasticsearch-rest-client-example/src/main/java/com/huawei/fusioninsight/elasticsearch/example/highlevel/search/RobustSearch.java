@@ -107,14 +107,27 @@ public class RobustSearch {
     }
 
     /**
-     * Entry point for integration into HighLevelRestClientAllRequests
+     * Entry point for integration into HighLevelRestClientAllRequests.
+     * The index lifecycle is owned by the caller, so nothing is cleaned up here.
      */
     public static void robustSearch(RestHighLevelClient client, HwRestClient hwRestClient, String indexName) {
+        robustSearch(client, hwRestClient, indexName, false);
+    }
+
+    /**
+     * @param cleanupTestIndex whether to delete {@code indexName} afterwards; only the standalone
+     *                         {@link #main(String[])} needs it, callers sharing the index must not
+     */
+    public static void robustSearch(RestHighLevelClient client, HwRestClient hwRestClient, String indexName,
+                                    boolean cleanupTestIndex) {
         RobustSearch example = new RobustSearch(client, hwRestClient);
 
-        // Prepare test data
+        // Prepare test data. The index may already exist when this method is invoked from
+        // HighLevelRestClientAllRequests, where the shared index is created by the caller.
         try {
-            client.indices().create(new CreateIndexRequest(indexName), RequestOptions.DEFAULT);
+            if (!HwRestClientUtils.isExistIndexForHighLevel(client, indexName)) {
+                client.indices().create(new CreateIndexRequest(indexName), RequestOptions.DEFAULT);
+            }
             BulkRequest bulk = new BulkRequest();
             for (int i = 1; i <= 3; i++) {
                 bulk.add(new IndexRequest(indexName).id(String.valueOf(i))
@@ -139,13 +152,16 @@ public class RobustSearch {
         SearchHits empty = example.search(new SearchRequest("non-existent-index").source(source));
         LOG.info("Non-existent index: {} hits (degraded)", empty.getTotalHits().value);
 
-        // Clean up test index
-        try {
-            client.indices().delete(
-                    new org.elasticsearch.action.admin.indices.delete.DeleteIndexRequest(indexName),
-                    RequestOptions.DEFAULT);
-        } catch (IOException e) {
-            LOG.error("Failed to clean up test index", e);
+        // Clean up test index only when this class owns it (standalone main), otherwise the
+        // caller still needs it for the following steps.
+        if (cleanupTestIndex) {
+            try {
+                client.indices().delete(
+                        new org.elasticsearch.action.admin.indices.delete.DeleteIndexRequest(indexName),
+                        RequestOptions.DEFAULT);
+            } catch (IOException e) {
+                LOG.error("Failed to clean up test index", e);
+            }
         }
     }
 
@@ -154,7 +170,7 @@ public class RobustSearch {
         RestHighLevelClient client = null;
         try {
             client = new RestHighLevelClient(hwRestClient.getRestClientBuilder());
-            robustSearch(client, hwRestClient, "example-huawei");
+            robustSearch(client, hwRestClient, "example-huawei", true);
         } finally {
             try {
                 if (client != null) {

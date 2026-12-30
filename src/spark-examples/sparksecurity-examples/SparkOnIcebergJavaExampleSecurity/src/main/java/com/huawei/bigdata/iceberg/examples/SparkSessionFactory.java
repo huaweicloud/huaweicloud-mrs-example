@@ -15,9 +15,9 @@ public class SparkSessionFactory
                 .config(
                         "spark.sql.extensions",
                         "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
-                .config("spark.sql.catalog." + catalogName, "org.apache.iceberg.spark.SparkCatalog")
-                .config("spark.sql.catalog." + catalogName + ".type", "hadoop") // 指定catalog 类型, 本地测试建议配hadoop，集群上建议配hive
-                .config("spark.sql.catalog." + catalogName + ".warehouse", "/temp/iceberg_warehouse")
+                .config("spark.sql.catalog." + catalogName, "org.apache.iceberg.spark.SparkSessionCatalog")
+                .config("spark.sql.catalog." + catalogName + ".type", "hive")
+                .config("spark.sql.catalog." + catalogName + ".warehouse", "hdfs://hacluster/temp/iceberg_hive_warehouse")
                 .config("spark.network.timout", 500000)
                 .config("spark.sql.storeAssignmentPolicy", "ANSI")
                 .getOrCreate();

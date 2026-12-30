@@ -189,11 +189,21 @@
         <profile>
             <id>build-with-jdk17</id>
             <activation>
-                <jdk>[17,)</jdk>
+                <jdk>[17,21)</jdk>
             </activation>
             <properties>
                 <source>17</source>
                 <target>17</target>
+            </properties>
+        </profile>
+        <profile>
+            <id>build-with-jdk21</id>
+            <activation>
+                <jdk>[21,)</jdk>
+            </activation>
+            <properties>
+                <source>21</source>
+                <target>21</target>
             </properties>
         </profile>
     </profiles>

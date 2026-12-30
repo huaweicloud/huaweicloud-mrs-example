@@ -47,7 +47,7 @@ public class Producer extends Thread {
         // acks=all 把消息发送到kafka leader分区并且leader分区的副本follower对消息进行了同步就任务发送成功
         properties.put(ProducerConfig.ACKS_CONFIG, "all");
         // KafkaProducer.send() 和 partitionsFor() 方法的最长阻塞时间 ms
-        properties.put(ProducerConfig.MAX_BLOCK_MS_CONFIG, 6000);
+        properties.put(ProducerConfig.MAX_BLOCK_MS_CONFIG, 60000);
         // 批量处理的最大大小 byte
         properties.put(ProducerConfig.BATCH_SIZE_CONFIG, 4096);
         // 当生产端积累的消息达到batch-size或接收到消息linger.ms后 producer会将消息发送给kafka
@@ -70,7 +70,7 @@ public class Producer extends Thread {
         this.producer = new KafkaProducer<String, String>(properties);
         this.topic = properties.getProperty("topic");
         // 是否使用异步发送模式
-        this.isAsync = Boolean.getBoolean(properties.getProperty("isAsync"));
+        this.isAsync = Boolean.parseBoolean(properties.getProperty("isAsync", "false"));
     }
 
     /**
@@ -81,15 +81,15 @@ public class Producer extends Thread {
         int messageNo = 1;
         // 指定发送多少条消息后sleep1秒
         int intervalMessages = 10;
-        
+
         while (messageNo <= MESSAGE_NUM) {
             String messageStr = "Message_" + messageNo;
             long startTime = System.currentTimeMillis();
-            
+
             // 构造消息记录
             String key = String.valueOf(messageNo);
             ProducerRecord<String, String> record = new ProducerRecord<String, String>(this.topic, key, messageStr);
-            
+
             if (this.isAsync) {
                 // 异步发送
                 this.producer.send(record, new DemoCallBack(startTime, messageNo, messageStr));
@@ -105,7 +105,7 @@ public class Producer extends Thread {
             }
 
             messageNo++;
-            
+
             if (messageNo % intervalMessages == 0) {
                 // 每发送intervalMessage条消息sleep1秒
                 try {

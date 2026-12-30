@@ -12,6 +12,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <hadoop.version>3.3.1-h0.cbu.mrs.370.r22</hadoop.version>
         <hadoop.ext.version>8.7.0-370.r22</hadoop.ext.version>
+        <jackson.version>2.18.11</jackson.version>
     </properties>
 
     <dependencies>
@@ -34,6 +35,16 @@
             <groupId>com.huawei.mrs</groupId>
             <artifactId>hadoop-plugins</artifactId>
             <version>${hadoop.ext.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
         </dependency>
     </dependencies>
 
